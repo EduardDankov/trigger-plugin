@@ -11,7 +11,7 @@
 
   <groupId>dev.dankov</groupId>
   <artifactId>trigger</artifactId>
-  <version>${revision}${changelist}</version>
+  <version>0.1</version>
   <packaging>hpi</packaging>
 
   <name>DKV Trigger Plugin</name>
@@ -29,6 +29,8 @@
     <jenkins.baseline>2.580</jenkins.baseline>
     <jenkins.version>${jenkins.baseline}.2</jenkins.version>
     <gitHubRepo>EduardDankov/trigger-plugin</gitHubRepo>
+    <maven.compiler.source>25</maven.compiler.source>
+    <maven.compiler.target>25</maven.compiler.target>
 
     <spotless.check.skip>false</spotless.check.skip>
     <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
@@ -75,8 +77,17 @@
               <goal>hpi</goal>
             </goals>
             <configuration>
-              <minimalJavaVersion>25</minimalJavaVersion>
+              <minimumJavaVersion>25</minimumJavaVersion>
             </configuration>
+          </execution>
+          <execution>
+            <id>default-test-hpi</id>
+            <phase>test-compile</phase>
+            <goals>
+              <goal>test-hpi</goal>
+            </goals>
+            <configuration>
+              <minimumJavaVersion>25</minimumJavaVersion>
           </execution>
         </executions>
       </plugin>
