@@ -88,6 +88,7 @@
             </goals>
             <configuration>
               <minimumJavaVersion>25</minimumJavaVersion>
+            </configuration>
           </execution>
         </executions>
       </plugin>
