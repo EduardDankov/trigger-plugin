@@ -43,11 +43,6 @@
     <hpi.strictBundledArtifacts>true</hpi.strictBundledArtifacts>
   </properties>
 
-  <dependencyManagement>
-    <dependencies>
-    </dependencies>
-  </dependencyManagement>
-
   <repositories>
     <repository>
       <id>repo.jenkins-ci.org</id>
@@ -60,4 +55,47 @@
       <url>https://repo.jenkins-ci.org/public/</url>
     </pluginRepository>
   </pluginRepositories>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <source>25</source>
+          <target>25</target>
+          <release>25</release>
+          <showDeprecation>true</showDeprecation>
+          <showWarning>true</showWarning>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.jenkins-ci.tools</groupId>
+        <artifactId>maven-hpi-plugin</artifactId>
+        <version>3.1837.v072a_33082b_16</version>
+        <extensions>true</extensions>
+        <executions>
+          <execution>
+            <id>default-hpi</id>
+            <phase>package</phase>
+            <goals>
+              <goal>hpi</goal>
+            </goals>
+            <configuration>
+              <minimalJavaVersion>25</minimalJavaVersion>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.jenkins-ci.main</groupId>
+      <artifactId>jenkins-core</artifactId>
+      <version>${jenkins.version}</version>
+    </dependency>
+  </dependencies>
 </project>
