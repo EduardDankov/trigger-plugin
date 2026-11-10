@@ -15,7 +15,8 @@
   <packaging>hpi</packaging>
 
   <name>DKV Trigger Plugin</name>
-  <url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
+  <description>PR trigger plugin</description>
+  <url>https://github.com/EduardDankov/trigger-plugin</url>
   <licenses>
     <license>
       <name>MIT License</name>
