@@ -76,10 +76,10 @@
             </configuration>
           </execution>
           <execution>
-            <id>default-test-hpi</id>
+            <id>default-test-hpl</id>
             <phase>test-compile</phase>
             <goals>
-              <goal>test-hpi</goal>
+              <goal>test-hpl</goal>
             </goals>
             <configuration>
               <minimumJavaVersion>25</minimumJavaVersion>
