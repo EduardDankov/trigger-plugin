@@ -103,6 +103,27 @@
       <version>1622.vc41c189cb_e5f</version>
       <scope>compile</scope>
     </dependency>
+    <dependency>
+        <groupId>org.jenkins-ci.plugins</groupId>
+        <artifactId>credentials</artifactId>
+        <version>1511.v2e3cb_0008ef0</version>
+    </dependency>
+    <dependency>
+        <groupId>org.jenkins-ci.plugins</groupId>
+        <artifactId>plain-credentials</artifactId>
+        <version>199.v9f8e1f741799</version>
+    </dependency>
+    <dependency>
+        <groupId>org.jenkins-ci.plugins</groupId>
+        <artifactId>github-api</artifactId>
+        <version>1.330-492.v3941a_032db_2a_</version>
+    </dependency>
+    <dependency>
+        <groupId>org.jenkins-ci.plugins</groupId>
+        <artifactId>github-branch-source</artifactId>
+        <version>1983.vfa_27ed961853</version>
+        <optional>true</optional>
+    </dependency>
   </dependencies>
 
   <dependencyManagement>
@@ -110,7 +131,7 @@
       <dependency>
         <groupId>org.jenkins-ci.plugins</groupId>
         <artifactId>structs</artifactId>
-        <version>353.v261ea_40a_80fb_</version>
+        <version>362.va_b_695ef4fdf9</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

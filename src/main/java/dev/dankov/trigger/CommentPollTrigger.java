@@ -11,6 +11,7 @@ import org.kohsuke.stapler.DataBoundConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
@@ -56,8 +57,14 @@ public class CommentPollTrigger extends Trigger<WorkflowJob>
                 CronTabList cron = CronTabList.create(rule.getCronSpec());
                 if (cron.check(now))
                 {
-                    logger.info("Running scheduled checks for rule '{}'.", ruleId);
-                    // main flow placeholder
+                    logger.info("Running scheduled checks for rule '{}' (credentials: {}).", ruleId, rule.getCredentialsId());
+                    List<String> branchList = Arrays.asList(rule.getTargetBranches().split(","));
+                    List<TriggerComment> triggerComments = CommentPoller.findComments(
+                        rule.getOwner(), 
+                        rule.getRepository(), 
+                        branchList,
+                        rule.getCredentialsId()
+                    );
                     // BuildScheduler.triggerPipeline(job, rule.getOwner(), rule.getRepository(), matchedBranch, matchedRunMode);
                 }
             } catch (IllegalArgumentException e)
