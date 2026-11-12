@@ -1,10 +1,12 @@
 package dev.dankov.trigger;
 
+import com.cloudbees.plugins.credentials.CredentialsMatchers;
 import com.cloudbees.plugins.credentials.CredentialsProvider;
 import com.cloudbees.plugins.credentials.common.StandardCredentials;
 import com.cloudbees.plugins.credentials.common.StandardUsernamePasswordCredentials;
 import com.cloudbees.plugins.credentials.domains.URIRequirementBuilder;
 import hudson.model.Item;
+import hudson.security.ACL;
 import hudson.util.Secret;
 import org.jenkinsci.plugins.plaincredentials.StringCredentials;
 import org.kohsuke.github.GitHub;
@@ -19,6 +21,7 @@ import org.kohsuke.github.ReactionContent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
@@ -31,11 +34,13 @@ public class CommentPoller
         String credentialsId, String commentPrefix, Item job) throws IOException
     {
         GitHub githubClient = createGitHubClient(job, credentialsId);
-        String pattern = String.format("^%s:(\w{1,})$", commentPrefix);
+        GHRepository repo = githubClient.getRepository(String.format("%s/%s", owner, repository));
+
+        String pattern = String.format("^%s:(\\w{1,})$", commentPrefix);
         List<TriggerComment> triggerComments = List.of();
 
         prLoop:
-        for (GHPullRequest pr : repository.getPullRequests(GHIssueState.OPEN))
+        for (GHPullRequest pr : repo.getPullRequests(GHIssueState.OPEN))
         {
             if (!branchList.contains(pr.getBase().getRef()))
             {
@@ -61,7 +66,7 @@ public class CommentPoller
                     TriggerComment triggerComment = new TriggerComment();
                     triggerComment.setOwner(owner);
                     triggerComment.setRepository(repository);
-                    triggerComment.setPullRequestNumber(pr.number);
+                    triggerComment.setPullRequestNumber(pr.getNumber());
                     triggerComment.setFeatureBranch(pr.getHead().getRef());
                     triggerComment.setTargetBranch(pr.getBase().getRef());
                     triggerComment.setCommentBody(body);
@@ -79,11 +84,14 @@ public class CommentPoller
 
     private static GitHub createGitHubClient(Item job, String credentialsId) throws IOException
     {
-        StandardCredentials credentials = CredentialsProvider.findCredentialById(
-            credentialsId,
-            StandardCredentials.class,
-            job,
-            URIRequirementBuilder.fromUri("https://api.github.com").build()
+        StandardCredentials credentials = CredentialsMatchers.firstOrNull(
+            CredentialsProvider.lookupCredentialsInItem(
+                StandardCredentials.class,
+                job,
+                ACL.SYSTEM2,
+                URIRequirementBuilder.fromUri("https://api.github.com").build()
+            ),
+            CredentialsMatchers.withId(credentialsId)
         );
 
         if (credentials == null)
