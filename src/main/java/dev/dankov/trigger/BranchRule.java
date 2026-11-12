@@ -29,15 +29,18 @@ public class BranchRule extends AbstractDescribableImpl<BranchRule> implements S
     private final String repository;
     private final String targetBranches;
     private final String credentialsId;
+    private final String commentPrefix;
 
     @DataBoundConstructor
-    public BranchRule(String cronSpec, String owner, String repository, String targetBranches, String credentialsId)
+    public BranchRule(String cronSpec, String owner, String repository, String targetBranches, 
+        String credentialsId, String commentPrefix)
     {
         this.cronSpec = cronSpec;
         this.owner = owner;
         this.repository = repository;
         this.targetBranches = targetBranches;
         this.credentialsId = credentialsId;
+        this.commentPrefix = commentPrefix;
     }
 
     public String getCronSpec() { return cronSpec; }
@@ -45,6 +48,7 @@ public class BranchRule extends AbstractDescribableImpl<BranchRule> implements S
     public String getRepository() { return repository; }
     public String getTargetBranches() { return targetBranches; }
     public String getCredentialsId() { return credentialsId; }
+    public String getCommentPrefix() { return commentPrefix; }
 
     @Extension
     public static class DescriptorImpl extends Descriptor<BranchRule>

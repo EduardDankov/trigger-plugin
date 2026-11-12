@@ -11,6 +11,7 @@ public class TriggerComment implements Serializable
     private String targetBranch;
     private String commentId;
     private String commentBody;
+    private String runMode;
 
     public TriggerComment()
     {
@@ -21,6 +22,7 @@ public class TriggerComment implements Serializable
         this.targetBranch = null;
         this.commentId = null;
         this.commentBody = null;
+        this.runMode = null;
     }
 
     public String getOwner() { return owner; }
@@ -30,6 +32,7 @@ public class TriggerComment implements Serializable
     public String getTargetBranch() { return targetBranch; }
     public String getCommentId() { return commentId; }
     public String getCommentBody() { return commentBody; }
+    public String getRunMode() { return runMode; }
 
     public void setOwner(String owner) { this.owner = owner; }
     public void setRepository(String repository) { this.repository = repository; }
@@ -38,4 +41,5 @@ public class TriggerComment implements Serializable
     public void setTargetBranch(String targetBranch) { this.targetBranch = targetBranch; }
     public void setCommentId(String commentId) { this.commentId = commentId; }
     public void setCommentBody(String commentBody) { this.commentBody = commentBody; }
+    public void setRunMode(String runMode) { this.runMode = runMode; }
 }

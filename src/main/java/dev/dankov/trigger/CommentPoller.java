@@ -9,7 +9,8 @@ public class CommentPoller
 {
     private static final Logger logger = LoggerFactory.getLogger(CommentPoller.class);
 
-    public static List<TriggerComment> findComments(String owner, String repository, List<String> branchList, String credentialsId)
+    public static List<TriggerComment> findComments(String owner, String repository, List<String> branchList, 
+        String credentialsId, String commentPrefix)
     {
         return List.of();
     }

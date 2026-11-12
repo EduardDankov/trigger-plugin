@@ -9,11 +9,14 @@
     <f:entry title="Repository" field="repository">
         <f:textbox />
     </f:entry>
-    <f:entry title="Target Branches (comma-separated)" field="targetBranches">
+    <f:entry title="Target Branches" field="targetBranches">
         <f:textbox />
     </f:entry>
     <f:entry title="GitHub Credentials" field="credentialsId">
         <c:select />
+    </f:entry>
+    <f:entry title="Comment Prefix" field="commentPrefix">
+        <f:textbox />
     </f:entry>
     <f:entry title="">
         <div align="right">
