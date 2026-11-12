@@ -37,7 +37,8 @@ public class CommentPoller
         GitHub githubClient = createGitHubClient(job, credentialsId);
         GHRepository repo = githubClient.getRepository(String.format("%s/%s", owner, repository));
 
-        String pattern = String.format("^%s:(\\w{1,})$", commentPrefix);
+        String patternString = String.format("^%s:(\\w{1,})$", commentPrefix);
+        Pattern pattern = Pattern.compile(patternString, Pattern.CASE_INSENSITIVE);
         List<TriggerComment> triggerComments = new ArrayList<>();
 
         prLoop:
@@ -49,7 +50,7 @@ public class CommentPoller
                 logger.info("Skipping PR #{}: unsupported target branch.", pr.getNumber());
                 continue prLoop;
             }
-            logger.info("PR #{} into {}, checking comments...", pr.getNumber());
+            logger.info("PR #{} into {}, checking comments...", pr.getNumber(), pr.getBase().getRef());
 
             commentLoop:
             for (GHIssueComment comment : pr.getComments())
@@ -58,7 +59,7 @@ public class CommentPoller
                 logger.info("Found PR comment '{}', checking reactions...", body);
                 for (GHReaction reaction : comment.listReactions().toList())
                 {
-                    if (reaction.getContent() == ReactionContent.PLUS_ONE)
+                    if (reaction.getContent() == ReactionContent.ROCKET)
                     {
                         logger.info("Comment '{}' has already been triggered, skipping.", body);
                         continue commentLoop;
@@ -66,7 +67,7 @@ public class CommentPoller
                 }
                 logger.info("Comment '{}' has not been triggered before, checking for trigger...", body);
 
-                Matcher m = Pattern.compile(pattern, Pattern.CASE_INSENSITIVE).matcher(body);
+                Matcher m = pattern.matcher(body);
 
                 if (m.find())
                 {
@@ -82,7 +83,7 @@ public class CommentPoller
 
                     logger.info("Found trigger comment in branch {} (run mode: {})", 
                         triggerComment.getFeatureBranch(), triggerComment.getRunMode());
-                    comment.createReaction(ReactionContent.PLUS_ONE);
+                    comment.createReaction(ReactionContent.ROCKET);
                 } else
                 {
                     logger.info("Comment '{}' is not a trigger comment, skipping.", body);

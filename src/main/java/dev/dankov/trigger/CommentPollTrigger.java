@@ -75,7 +75,7 @@ public class CommentPollTrigger extends Trigger<WorkflowJob>
                     logger.info("Found PR trigger comments: {}.", triggerComments.size());
                     logger.info("Detected comments: {}.", triggerComments);
 
-                    for (var comment : triggerComments) {
+                    for (TriggerComment comment : triggerComments) {
                         List<ParameterValue> params = List.of(
                             new StringParameterValue("OWNER", comment.getOwner()),
                             new StringParameterValue("REPOSITORY", comment.getRepository()),
@@ -83,15 +83,13 @@ public class CommentPollTrigger extends Trigger<WorkflowJob>
                             new StringParameterValue("RUN_MODE", comment.getRunMode())
                         );
                         logger.info("Triggering build with params: {}", params);
-                        // ParameterizedJobMixIn.scheduleBuild2(
-                        //     job, 
-                        //     0, 
-                        //     new ParametersAction(params), 
-                        //     new CauseAction(new MyCommentCause(comment.getUser().getLogin(), pr.getNumber()))
-                        // );
+                        ParameterizedJobMixIn.scheduleBuild2(
+                            job, 
+                            0, 
+                            new ParametersAction(params), 
+                            new CauseAction(new CommentPollTriggerCause(comment.getCommentBody()))
+                        );
                     }
-                    
-                    // BuildScheduler.triggerPipeline(job, rule.getOwner(), rule.getRepository(), matchedBranch, matchedRunMode);
                 }
             } catch (Exception e)
             {
