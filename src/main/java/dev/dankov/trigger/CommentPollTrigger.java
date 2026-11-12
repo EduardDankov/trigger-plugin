@@ -63,7 +63,8 @@ public class CommentPollTrigger extends Trigger<WorkflowJob>
                         rule.getOwner(), 
                         rule.getRepository(), 
                         branchList,
-                        rule.getCredentialsId()
+                        rule.getCredentialsId(),
+                        rule.getCommentPrefix()
                     );
                     // BuildScheduler.triggerPipeline(job, rule.getOwner(), rule.getRepository(), matchedBranch, matchedRunMode);
                 }
