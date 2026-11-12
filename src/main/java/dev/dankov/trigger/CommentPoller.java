@@ -31,7 +31,7 @@ public class CommentPoller
     private static final Logger logger = LoggerFactory.getLogger(CommentPoller.class);
 
     public static List<TriggerComment> findComments(String owner, String repository, List<String> branchList, 
-        String credentialsId, String commentPrefix, Item job) throws IOException
+        String credentialsId, String commentPrefix, Item job) throws Exception
     {
         GitHub githubClient = createGitHubClient(job, credentialsId);
         GHRepository repo = githubClient.getRepository(String.format("%s/%s", owner, repository));
@@ -42,23 +42,29 @@ public class CommentPoller
         prLoop:
         for (GHPullRequest pr : repo.getPullRequests(GHIssueState.OPEN))
         {
+            logger.info("Found PR #{}, checking target branch...", pr.getNumber());
             if (!branchList.contains(pr.getBase().getRef()))
             {
+                logger.info("Skipping PR #{}: unsupported target branch.", pr.getNumber());
                 continue prLoop;
             }
+            logger.info("PR #{} into {}, checking comments...", pr.getNumber());
 
             commentLoop:
             for (GHIssueComment comment : pr.getComments())
             {
+                String body = comment.getBody();
+                logger.info("Found PR comment '{}', checking reactions...", body);
                 for (GHReaction reaction : comment.listReactions().toList())
                 {
                     if (reaction.getContent() == ReactionContent.PLUS_ONE)
                     {
+                        logger.info("Comment '{}' has already been triggered, skipping.", body);
                         continue commentLoop;
                     }
                 }
+                logger.info("Comment '{}' has not been triggered before, checking for trigger...", body);
 
-                String body = comment.getBody();
                 Matcher m = Pattern.compile(pattern, Pattern.CASE_INSENSITIVE).matcher(body);
 
                 if (m.find())
@@ -76,6 +82,9 @@ public class CommentPoller
                     logger.info("Found trigger comment in branch {} (run mode: {})", 
                         triggerComment.getFeatureBranch(), triggerComment.getRunMode());
                     comment.createReaction(ReactionContent.PLUS_ONE);
+                } else
+                {
+                    logger.info("Comment '{}' is not a trigger comment, skipping.", body);
                 }
             }
         }
