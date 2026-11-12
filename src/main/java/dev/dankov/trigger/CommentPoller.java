@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 
@@ -37,7 +38,7 @@ public class CommentPoller
         GHRepository repo = githubClient.getRepository(String.format("%s/%s", owner, repository));
 
         String pattern = String.format("^%s:(\\w{1,})$", commentPrefix);
-        List<TriggerComment> triggerComments = List.of();
+        List<TriggerComment> triggerComments = new ArrayList<>();
 
         prLoop:
         for (GHPullRequest pr : repo.getPullRequests(GHIssueState.OPEN))
