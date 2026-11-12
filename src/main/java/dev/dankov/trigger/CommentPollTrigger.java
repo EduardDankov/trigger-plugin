@@ -2,9 +2,14 @@ package dev.dankov.trigger;
 
 import hudson.Extension;
 import hudson.model.Item;
+import hudson.model.ParametersAction;
+import hudson.model.CauseAction;
+import hudson.model.ParameterValue;
+import hudson.model.StringParameterValue;
 import hudson.scheduler.CronTabList;
 import hudson.triggers.Trigger;
 import hudson.triggers.TriggerDescriptor;
+import jenkins.model.ParameterizedJobMixIn;
 import org.jenkinsci.Symbol;
 import org.jenkinsci.plugins.workflow.job.WorkflowJob;
 import org.kohsuke.stapler.DataBoundConstructor;
@@ -64,11 +69,31 @@ public class CommentPollTrigger extends Trigger<WorkflowJob>
                         rule.getRepository(), 
                         branchList,
                         rule.getCredentialsId(),
-                        rule.getCommentPrefix()
+                        rule.getCommentPrefix(),
+                        job
                     );
+                    logger.info("Found PR trigger comments: {}.", triggerComments.size());
+                    logger.info("Detected comments: {}.", triggerComments);
+
+                    for (var comment : triggerComments) {
+                        List<ParameterValue> params = List.of(
+                            new StringParameterValue("OWNER", comment.getOwner()),
+                            new StringParameterValue("REPOSITORY", comment.getRepository()),
+                            new StringParameterValue("BRANCH", comment.getFeatureBranch()),
+                            new StringParameterValue("RUN_MODE", comment.getRunMode())
+                        );
+                        logger.info("Triggering build with params: {}", params);
+                        // ParameterizedJobMixIn.scheduleBuild2(
+                        //     job, 
+                        //     0, 
+                        //     new ParametersAction(params), 
+                        //     new CauseAction(new MyCommentCause(comment.getUser().getLogin(), pr.getNumber()))
+                        // );
+                    }
+                    
                     // BuildScheduler.triggerPipeline(job, rule.getOwner(), rule.getRepository(), matchedBranch, matchedRunMode);
                 }
-            } catch (IllegalArgumentException e)
+            } catch (Exception e)
             {
                 logger.error("Error for rule '{}': {}", ruleId, e.getMessage());
                 e.printStackTrace();

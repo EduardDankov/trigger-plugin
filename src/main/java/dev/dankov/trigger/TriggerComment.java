@@ -9,7 +9,6 @@ public class TriggerComment implements Serializable
     private Integer pullRequestNumber;
     private String featureBranch;
     private String targetBranch;
-    private String commentId;
     private String commentBody;
     private String runMode;
 
@@ -20,7 +19,6 @@ public class TriggerComment implements Serializable
         this.pullRequestNumber = null;
         this.featureBranch = null;
         this.targetBranch = null;
-        this.commentId = null;
         this.commentBody = null;
         this.runMode = null;
     }
@@ -30,7 +28,6 @@ public class TriggerComment implements Serializable
     public Integer getPullRequestNumber() { return pullRequestNumber; }
     public String getFeatureBranch() { return featureBranch; }
     public String getTargetBranch() { return targetBranch; }
-    public String getCommentId() { return commentId; }
     public String getCommentBody() { return commentBody; }
     public String getRunMode() { return runMode; }
 
@@ -39,7 +36,6 @@ public class TriggerComment implements Serializable
     public void setPullRequestNumber(Integer pullRequestNumber) { this.pullRequestNumber = pullRequestNumber; }
     public void setFeatureBranch(String featureBranch) { this.featureBranch = featureBranch; }
     public void setTargetBranch(String targetBranch) { this.targetBranch = targetBranch; }
-    public void setCommentId(String commentId) { this.commentId = commentId; }
     public void setCommentBody(String commentBody) { this.commentBody = commentBody; }
     public void setRunMode(String runMode) { this.runMode = runMode; }
 }
