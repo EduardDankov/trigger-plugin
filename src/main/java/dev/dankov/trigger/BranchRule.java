@@ -1,3 +1,5 @@
+package dev.dankov.trigger;
+
 import hudson.Extension;
 import hudson.model.AbstractDescribableImpl;
 import hudson.model.Descriptor;
