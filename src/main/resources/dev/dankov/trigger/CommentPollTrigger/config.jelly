@@ -1,0 +1,6 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+    <f:entry title="Polling Configurations">
+        <f:repeatableProperty field="rules" add="Add Branch Rule" />
+    </f:entry>
+</j:jelly>
